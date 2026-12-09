@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Your Pet | Chihuahua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --verde:#526b50;
+  --crema:#f7f4ec;
+  --cafe:#796653;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Lora',Georgia,'Times New Roman',serif;
+  background-color:var(--crema);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='%23526b50' fill-opacity='.12'%3E%3Cg transform='translate(50 55) rotate(-20)'%3E%3Cellipse cx='0' cy='9' rx='15' ry='12'/%3E%3Cellipse cx='-17' cy='-8' rx='6' ry='8'/%3E%3Cellipse cx='-6' cy='-18' rx='6' ry='8'/%3E%3Cellipse cx='7' cy='-18' rx='6' ry='8'/%3E%3Cellipse cx='18' cy='-8' rx='6' ry='8'/%3E%3C/g%3E%3Cg transform='translate(150 150) rotate(25) scale(.85)'%3E%3Cellipse cx='0' cy='9' rx='15' ry='12'/%3E%3Cellipse cx='-17' cy='-8' rx='6' ry='8'/%3E%3Cellipse cx='-6' cy='-18' rx='6' ry='8'/%3E%3Cellipse cx='7' cy='-18' rx='6' ry='8'/%3E%3Cellipse cx='18' cy='-8' rx='6' ry='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size:200px 200px;
+  color:#333;
+}
+h1,h2,h3,.logo{
+  font-family:'Playfair Display',Georgia,'Times New Roman',serif;
+  letter-spacing:.3px;
+}
+button,.btn{font-family:inherit}
+header{
+  background:var(--verde);
+  color:white;
+  padding:22px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo{font-size:29px;font-weight:bold}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:8px;
+}
+.hero{
+  text-align:center;
+  padding:90px 15px;
+  background:rgba(232,229,216,.85);
+}
+.hero h1{
+  font-size:45px;
+  color:var(--verde);
+  margin-bottom:15px;
+}
+.hero p{margin-bottom:25px;font-size:18px}
+.btn,.producto button{
+  background:var(--verde);
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:7px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+section{padding:55px 7%}
+.titulo{
+  text-align:center;
+  font-size:30px;
+  color:var(--verde);
+  margin-bottom:30px;
+}
+.filtros{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
+}
+.filtros button{
+  padding:11px 20px;
+  border:0;
+  border-radius:20px;
+  cursor:pointer;
+  background:#e2dece;
+}
+.filtros button:hover{background:var(--verde);color:white}
+.productos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:22px;
+}
+.producto{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  text-align:center;
+  padding-bottom:20px;
+  box-shadow:0 3px 12px #00000012;
+}
+.producto img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+}
+.producto h3{margin:15px 5px 8px}
+.producto p{font-size:14px;color:#777}
+.precio{
+  color:var(--verde);
+  font-size:20px;
+  font-weight:bold;
+  margin:15px;
+}
+#carrito{
+  background:white;
+  border-radius:12px;
+  max-width:750px;
+  margin:auto;
+  text-align:center;
+}
+#lista-carrito p{padding:8px 0}
+.contacto{
+  text-align:center;
+  background:rgba(232,229,216,.85);
+  line-height:2;
+}
+footer{
+  background:var(--verde);
+  color:white;
+  padding:25px;
+  text-align:center;
+}
+@media(max-width:600px){
+  header{justify-content:center;text-align:center}
+  .hero h1{font-size:34px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🐾 Love Your Pet</div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#carrito">🛒 Carrito</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <h1>Love Your Pet 🐶🐱</h1>
+  <p>Todo el amor y cuidado que tu mascota merece.</p>
+  <p>Encuentra sus productos favoritos en Chihuahua, México.</p>
+  <a href="#productos" class="btn">Comprar ahora</a>
+</section>
+
+<section id="productos">
+<h2 class="titulo">Nuestro catálogo</h2>
+
+<div class="filtros">
+  <button onclick="filtrar('Todos')">Todos</button>
+  <button onclick="filtrar('Croquetas')">Croquetas</button>
+  <button onclick="filtrar('Juguetes')">Juguetes</button>
+  <button onclick="filtrar('Camas')">Camas</button>
+  <button onclick="filtrar('Collares')">Collares</button>
+</div>
+
+<div class="productos" id="catalogo"></div>
+</section>
+
+<section id="carrito">
+<h2 class="titulo">🛒 Mi carrito</h2>
+<div id="lista-carrito">Tu carrito está vacío.</div>
+<h3 class="precio">Total: $<span id="total">0</span> MXN</h3>
+<button class="btn" onclick="comprar()">
+Finalizar pedido
+</button>
+</section>
+
+<section class="contacto" id="contacto">
+<h2 class="titulo">Love Your Pet</h2>
+<p>📍 Chihuahua, México</p>
+<p>📱 WhatsApp: 627 114 1508</p>
+<p>🐾 Amor, calidad y cuidado para tus mascotas.</p>
+<p>Consulta disponibilidad y entregas en tu localidad.</p>
+</section>
+
+<footer>
+<p>© 2026 Love Your Pet</p>
+<p>Hecho con amor para quienes nos dan amor. ❤️</p>
+</footer>
+
+<script>
+
+/* Las imágenes se generan internamente (sin enlaces externos),
+   así siempre coinciden con cada producto y nunca se rompen.
+   e = emoji del producto, f = color de fondo */
+function img(e, f){
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="${f}"/>
+      <circle cx="200" cy="150" r="105" fill="#ffffff" opacity=".55"/>
+      <text x="200" y="185" font-size="105" text-anchor="middle">${e}</text>
+    </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+const productos = [
+/* Croquetas de perro */
+{n:"Purina Dog Chow Adultos",c:"Croquetas",p:520,i:img("🐕🥣","#f3dfc1")},
+{n:"Pedigree Adulto",c:"Croquetas",p:450,i:img("🐶🍖","#f3dfc1")},
+{n:"Royal Canin Mini",c:"Croquetas",p:790,i:img("🐩🥣","#f3dfc1")},
+{n:"Nupec Adulto",c:"Croquetas",p:680,i:img("🐕‍🦺🍗","#f3dfc1")},
+{n:"Ganador Premium",c:"Croquetas",p:490,i:img("🦮🥩","#f3dfc1")},
+/* Croquetas de gato */
+{n:"Whiskas Adulto",c:"Croquetas",p:350,i:img("🐱🐟","#d9e6f2")},
+{n:"Minino Plus",c:"Croquetas",p:320,i:img("🐈🥣","#d9e6f2")},
+/* Juguetes */
+{n:"Pelota interactiva",c:"Juguetes",p:100,i:img("🎾","#dcebd2")},
+{n:"Peluche para perro",c:"Juguetes",p:150,i:img("🧸","#f5d9dc")},
+{n:"Ratón para gato",c:"Juguetes",p:65,i:img("🐭","#e3dcf2")},
+{n:"Mordedera resistente",c:"Juguetes",p:120,i:img("🦴","#f6ecc4")},
+{n:"Juguete con sonido",c:"Juguetes",p:180,i:img("🔔","#fbe3c4")},
+/* Camas */
+{n:"Cama acolchada",c:"Camas",p:450,i:img("🛏️","#e5d9cc")},
+{n:"Cama redonda",c:"Camas",p:380,i:img("🐶💤","#e5d9cc")},
+{n:"Cama tipo sofá",c:"Camas",p:650,i:img("🛋️","#e5d9cc")},
+{n:"Cama para gato",c:"Camas",p:320,i:img("🐱💤","#e5d9cc")},
+/* Collares */
+{n:"Collar ajustable",c:"Collares",p:130,i:img("🦮","#d6ecec")},
+{n:"Collar con placa",c:"Collares",p:190,i:img("🏷️🐕","#d6ecec")},
+{n:"Collar luminoso",c:"Collares",p:220,i:img("✨🐕✨","#d6ecec")},
+{n:"Collar estampado",c:"Collares",p:160,i:img("🎀🐾","#d6ecec")}
+];
+
+let carrito=[];
+
+function mostrar(lista=productos){
+const catalogo=document.getElementById("catalogo");
+catalogo.innerHTML="";
+
+lista.forEach((p)=>{
+const index=productos.indexOf(p);
+catalogo.innerHTML+=`
+<div class="producto">
+<img src="${p.i}" alt="${p.n}" loading="lazy">
+<h3>${p.n}</h3>
+<p>${p.c}</p>
+<div class="precio">$${p.p} MXN</div>
+<button onclick="agregar(${index})">
+Agregar al carrito
+</button>
+</div>`;
+});
+}
+
+function filtrar(categoria){
+if(categoria==="Todos"){
+mostrar();
+}else{
+mostrar(productos.filter(p=>p.c===categoria));
+}
+}
+
+function agregar(index){
+carrito.push(productos[index]);
+actualizar();
+}
+
+function eliminar(index){
+carrito.splice(index,1);
+actualizar();
+}
+
+function actualizar(){
+const lista=document.getElementById("lista-carrito");
+
+if(carrito.length===0){
+lista.innerHTML="Tu carrito está vacío.";
+}else{
+lista.innerHTML=carrito.map((p,i)=>`
+<p>
+${p.n} - $${p.p} MXN
+<button onclick="eliminar(${i})">❌</button>
+</p>`).join("");
+}
+
+document.getElementById("total").textContent=
+carrito.reduce((s,p)=>s+p.p,0);
+}
+
+function comprar(){
+if(carrito.length===0){
+alert("Agrega productos a tu carrito.");
+return;
+}
+
+let mensaje="Hola, quiero hacer un pedido en Love Your Pet:\n";
+
+carrito.forEach(p=>{
+mensaje+=`- ${p.n}: $${p.p} MXN\n`;
+});
+
+mensaje+=`Total: $${carrito.reduce((s,p)=>s+p.p,0)} MXN`;
+
+const telefono="526271141508";
+window.open(
+"https://wa.me/"+telefono+"?text="+encodeURIComponent(mensaje),
+"_blank"
+);
+}
+
+mostrar();
+
+</script>
+</body>
+</html>
